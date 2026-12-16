@@ -17,6 +17,6 @@ Ensure proper hardening in namespace `app`:
 Validate it:
 
 * `frontend` cannot reach `backend`
-* Write the exit code of that test to `/root/blocked.txt`
+* Save the output of that test to `/root/blocked.txt`
 
-Note: Get the backend IP with `kubectl -n app get pod backend -o jsonpath='{.status.podIP}'`, then test with `kubectl -n app exec frontend -- wget -qO- -T 2 http://<backend-ip>`
+Note: Get the backend IP with `kubectl -n app get pod backend -o jsonpath='{.status.podIP}'`, then test with `kubectl -n app exec frontend -- wget -qO- -T 2 http://<backend-ip>`. The error goes to stderr, so redirect it with `2>`

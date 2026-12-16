@@ -19,10 +19,8 @@ if kubectl -n $NS exec frontend -- wget -qO- -T 3 http://$IP >/dev/null 2>&1; th
 fi
 
 [ -s /root/blocked.txt ] || fail "/root/blocked.txt is missing or empty"
-code=$(tr -d '[:space:]' < /root/blocked.txt)
-case "$code" in
-  ''|*[!0-9]*) fail "/root/blocked.txt must contain the exit code (a number)" ;;
-esac
-[ "$code" -ne 0 ] || fail "the saved exit code is 0, but the connection should have failed"
+if grep -q "Welcome to nginx" /root/blocked.txt; then
+  fail "/root/blocked.txt contains the nginx page, but the connection should have been blocked"
+fi
 
 echo "Validation PASSED: everything is denied by default."
