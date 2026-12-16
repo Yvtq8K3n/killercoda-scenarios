@@ -9,7 +9,18 @@ For this question, please set this context (In exam, diff cluster name)
 
 Pod `web` (image `nginx:1.25`) runs with `readOnlyRootFilesystem: true` and keeps crashing.
 
-* Find out which paths nginx needs to write to, and fix the Pod **without** removing `readOnlyRootFilesystem`. Mount an `emptyDir` on **only** those paths.
-* The Pod must be `Running` and keep the name `web`.
+Fix the Pod `web`:
 
-Expected: writing to a mounted path works, writing anywhere else fails with `Read-only file system`.
+* Find out which paths nginx needs to write to
+* Mount an `emptyDir` on **only** those paths
+* Keep `readOnlyRootFilesystem: true`
+* Keep the Pod name `web`
+
+Validate it:
+
+* Writing to a mounted path works
+* Writing anywhere else fails with `Read-only file system`
+
+Wait until the Pod `web` is `Running`.
+
+Note: A Pod's volumes can't be edited in place, recreate the Pod
