@@ -1,0 +1,22 @@
+{
+    "title": "System Hardening",
+    "description": "Drop all capabilities except NET_BIND_SERVICE",
+    "details": {
+        "intro": {
+            "text": "intro.md"
+        },
+        "steps": [
+            {
+                "title": "Weight: 4",
+                "text": "step1/q.md",
+                "verify": "step1/v.sh"
+            }
+        ],
+        "finish": {
+            "text": "finish.md"
+        }
+    },
+    "backend": {
+        "imageid": "kubernetes-kubeadm-2nodes"
+    }
+}

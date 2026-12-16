@@ -1,0 +1,22 @@
+{
+    "title": "Minimize Microservice Vulnerabilities",
+    "description": "Security Context on a multi-container Pod",
+    "details": {
+        "intro": {
+            "text": "intro.md"
+        },
+        "steps": [
+            {
+                "title": "Weight: 6",
+                "text": "step1/q.md",
+                "verify": "step1/v.sh"
+            }
+        ],
+        "finish": {
+            "text": "finish.md"
+        }
+    },
+    "backend": {
+        "imageid": "kubernetes-kubeadm-2nodes"
+    }
+}

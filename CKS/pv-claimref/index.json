@@ -1,0 +1,23 @@
+{
+    "title": "Minimize Microservice Vulnerabilities",
+    "description": "Bind a PersistentVolume to one namespace",
+    "details": {
+        "intro": {
+            "text": "intro.md",
+            "background": "background.sh"
+        },
+        "steps": [
+            {
+                "title": "Weight: 5",
+                "text": "step1/q.md",
+                "verify": "step1/v.sh"
+            }
+        ],
+        "finish": {
+            "text": "finish.md"
+        }
+    },
+    "backend": {
+        "imageid": "kubernetes-kubeadm-2nodes"
+    }
+}

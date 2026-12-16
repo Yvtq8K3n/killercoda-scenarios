@@ -1,0 +1,23 @@
+{
+    "title": "Cluster Setup",
+    "description": "Network Policy L3: every selector",
+    "details": {
+        "intro": {
+            "text": "intro.md",
+            "background": "background.sh"
+        },
+        "steps": [
+            {
+                "title": "Weight: 8",
+                "text": "step1/q.md",
+                "verify": "step1/v.sh"
+            }
+        ],
+        "finish": {
+            "text": "finish.md"
+        }
+    },
+    "backend": {
+        "imageid": "kubernetes-kubeadm-2nodes"
+    }
+}
