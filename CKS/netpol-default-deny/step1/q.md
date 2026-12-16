@@ -11,9 +11,17 @@ Namespace `app` has three Pods: `backend` (nginx), `frontend` and `other` (busyb
 
 Ensure proper hardening in namespace `app`:
 
-* Deny all ingress **and** egress traffic by default.
-* Then allow `backend` to receive traffic **only** from `frontend`, on TCP port `80` (remember `frontend` needs egress to `backend` too).
+* Deny all ingress by default
+* Deny all egress by default
 
-Verify: `frontend` can reach `backend`, `other` cannot.
+Then allow only what is needed:
 
-`kubectl -n app exec frontend -- wget -qO- -T 2 http://<backend-ip>`
+* `backend` receives traffic **only** from `frontend`, on TCP port `80`
+* `frontend` needs egress to `backend` too
+
+Validate it:
+
+* `frontend` can reach `backend`
+* `other` cannot reach `backend`
+
+Note: Get the backend IP with `kubectl -n app get pod backend -o jsonpath='{.status.podIP}'`, then test with `kubectl -n app exec frontend -- wget -qO- -T 2 http://<backend-ip>`

@@ -7,7 +7,18 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-* Create a namespace `beta`.
-* Make Pod Security Admission **enforce** the `baseline` profile and **warn** on `restricted` in that namespace (two modes at once).
+Create the namespace:
 
-Verify: a privileged Pod is rejected in `beta`, while a plain `nginx` Pod is admitted (with a warning).
+* Create a namespace `beta`
+
+Configure Pod Security Admission on it, with two modes at once:
+
+* **Enforce** the `baseline` profile
+* **Warn** on the `restricted` profile
+
+Validate it:
+
+* A privileged Pod is rejected in `beta`
+* A plain `nginx` Pod is admitted (with a warning)
+
+Note: The labels follow `pod-security.kubernetes.io/<mode>=<profile>`

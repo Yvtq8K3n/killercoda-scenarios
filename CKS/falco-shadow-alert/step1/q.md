@@ -11,5 +11,11 @@ For this question, please set this context (In exam, diff cluster name)
 
 Falco is installed and Pod `intruder` is running.
 
-* Read `/etc/shadow` from inside the Pod `intruder`.
-* Find the Falco alert this triggers and save that **one alert line** to `/root/alert.txt`.
+Trigger the alert:
+
+* Read `/etc/shadow` from inside the Pod `intruder`
+
+Capture it:
+
+* Find the Falco alert this triggers
+* Save that **one alert line** to `/root/alert.txt`
