@@ -21,6 +21,11 @@ Configure Pod Security Admission on it, with two modes at once:
 Validate it:
 
 * A privileged Pod is rejected in `beta`
+
+    `kubectl run priv-test --image=nginx --privileged -n beta`{{exec}}
+
 * A plain `nginx` Pod is admitted (with a warning)
+
+    `kubectl run ok-test --image=nginx -n beta`{{exec}}
 
 Note: The labels follow `pod-security.kubernetes.io/<mode>=<profile>`
