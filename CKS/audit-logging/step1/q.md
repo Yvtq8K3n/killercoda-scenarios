@@ -19,6 +19,7 @@ Enable audit logging on the `kube-apiserver`:
 * Use the policy file `/etc/kubernetes/audit-policy.yaml`
 * Write the log to `/var/log/kubernetes/audit/audit.log`
 * Keep at most `3` old log files
-* Don't forget to mount the policy file and the log directory into the kube-apiserver Pod
 
 Wait until `kubectl get nodes` works again.
+
+Note: Don't forget to mount the policy file and the log directory into the kube-apiserver Pod
