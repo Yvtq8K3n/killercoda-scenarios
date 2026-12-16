@@ -1,6 +1,7 @@
 
 > <strong>Useful Resources</strong>: [Falco docs](https://falco.org/docs/)<br>
-> <strong>Tip</strong>: Falco is deployed as a service on `node01`, `ssh` into `node01` to read its logs.
+> <strong>Tip</strong>: Falco is deployed as a service, so it only sees the events of the node it runs on.
+> * `ssh` into `node01` to read its logs.
 
 For this question, please set this context (In exam, diff cluster name)
 
