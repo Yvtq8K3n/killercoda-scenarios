@@ -1,5 +1,7 @@
 
 > <strong>Useful Resources</strong>: [Falco docs](https://falco.org/docs/)
+>
+> <strong>Tip</strong>: Falco is deployed as a service on `node01`, `ssh` into `node01` to read its logs.
 
 For this question, please set this context (In exam, diff cluster name)
 
@@ -11,5 +13,3 @@ Falco is installed and Pod `intruder` is running.
 
 * Read `/etc/shadow` from inside the Pod `intruder`.
 * Find the Falco alert this triggers and save that **one alert line** to `/root/alert.txt` on the `controlplane`.
-
-> **Tip:** Falco is deployed as a service on `node01`, `ssh` into `node01` to read its logs.
