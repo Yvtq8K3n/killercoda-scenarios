@@ -8,9 +8,14 @@
         },
         "steps": [
             {
-                "title": "Weight: 6",
+                "title": "Weight: 2",
                 "text": "step1/q.md",
                 "verify": "step1/v.sh"
+            },
+            {
+                "title": "Weight: 4",
+                "text": "step2/q.md",
+                "verify": "step2/v.sh"
             }
         ],
         "finish": {

@@ -14,11 +14,15 @@ deny=$(kubectl -n $NS get netpol -o json | jq -r '
    | .spec.policyTypes[]] | unique | join(",")')
 [ "$deny" = "Egress,Ingress" ] || fail "no default-deny policy for Ingress and Egress (found: '$deny')"
 
-kubectl -n $NS exec frontend -- wget -qO- -T 3 http://$IP >/dev/null 2>&1 \
-  || fail "frontend cannot reach backend on port 80"
-
-if kubectl -n $NS exec other -- wget -qO- -T 3 http://$IP >/dev/null 2>&1; then
-  fail "other can reach backend, it must be blocked"
+if kubectl -n $NS exec frontend -- wget -qO- -T 3 http://$IP >/dev/null 2>&1; then
+  fail "frontend can still reach backend, everything must be blocked"
 fi
 
-echo "Validation PASSED: default deny + frontend -> backend only."
+[ -s /root/blocked.txt ] || fail "/root/blocked.txt is missing or empty"
+code=$(tr -d '[:space:]' < /root/blocked.txt)
+case "$code" in
+  ''|*[!0-9]*) fail "/root/blocked.txt must contain the exit code (a number)" ;;
+esac
+[ "$code" -ne 0 ] || fail "the saved exit code is 0, but the connection should have failed"
+
+echo "Validation PASSED: everything is denied by default."

@@ -14,14 +14,9 @@ Ensure proper hardening in namespace `app`:
 * Deny all ingress by default
 * Deny all egress by default
 
-Then allow only what is needed:
-
-* `backend` receives traffic **only** from `frontend`, on TCP port `80`
-* `frontend` needs egress to `backend` too
-
 Validate it:
 
-* `frontend` can reach `backend`
-* `other` cannot reach `backend`
+* `frontend` cannot reach `backend`
+* Write the exit code of that test to `/root/blocked.txt`
 
 Note: Get the backend IP with `kubectl -n app get pod backend -o jsonpath='{.status.podIP}'`, then test with `kubectl -n app exec frontend -- wget -qO- -T 2 http://<backend-ip>`
