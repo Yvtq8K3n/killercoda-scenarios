@@ -3,11 +3,11 @@
 
 <br>
 
-Other teams keep creating Pods with `app-sa` and forgetting the setting.
+Other teams also create Pods with `serviceAccountName: app-sa`, and they never set `automountServiceAccountToken` on their Pods.
 
-Ensure proper hardening for **future** Pods:
+Ensure proper hardening at the source:
 
-* No new Pod that uses `app-sa` gets the token automatically, without any setting on the Pod itself
+* Every Pod that uses `app-sa` must **not** get the token automatically, unless the Pod asks for it
 
 Validate it:
 
@@ -15,4 +15,4 @@ Validate it:
 
     `kubectl -n shop run check --image=nginx --overrides='{"spec":{"serviceAccountName":"app-sa"}}' --dry-run=server -o yaml | grep kube-api-access`{{exec}}
 
-Note: No output from `grep` means no token volume
+Note: No output from `grep` means no token volume. This is not only about `default`, any ServiceAccount is auto-mounted unless it is told otherwise
