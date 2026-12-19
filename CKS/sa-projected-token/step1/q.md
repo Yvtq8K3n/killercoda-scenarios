@@ -1,10 +1,9 @@
 
 > <strong>Useful Resources</strong>: [Service Account Token Volume Projection](https://kubernetes.io/docs/concepts/storage/projected-volumes/#serviceaccounttoken)<br>
-> <strong>Tip</strong>: A projected token is issued by Kubernetes for one specific receiver and expires on its own, unlike the long-lived default token.
-> * `audience: vault` - who the token is for. The receiving service rejects any token whose `aud` is not its own, so a leaked token is useless elsewhere.
-> * `expirationSeconds: 3600` - how long it lives. The kubelet renews it before it expires, so the Pod always reads a fresh one (the minimum is `600`).
-> * `path: vault-token` - the file name of the token inside the volume.
-> * `mountPath: /var/run/secrets/tokens` - the directory where the volume is mounted in the container.
+> <strong>Tip</strong>: Anyone who gets a shell in a Pod can read its token and call the API with the permissions of its ServiceAccount. A projected token limits the damage: it is accepted by one receiver only and it expires.
+> * `audience: vault` - only the receiver named here accepts the token
+> * `expirationSeconds: 3600` - it dies after 1h and the kubelet renews it (minimum `600`)
+> * `path` is the file name, `mountPath` is the directory
 
 For this question, please set this context (In exam, diff cluster name)
 
