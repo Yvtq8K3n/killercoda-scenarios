@@ -9,7 +9,7 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-In namespace `shop` the Pod `web` (image `nginx`, ServiceAccount `app-sa`) is running and it does not talk to the API.
+In namespace `shop` the Pod `web` (image `nginx`) is running and it does not talk to the API.
 
 Ensure proper hardening of the ServiceAccount token:
 

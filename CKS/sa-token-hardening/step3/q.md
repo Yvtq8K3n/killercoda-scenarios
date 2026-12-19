@@ -3,7 +3,7 @@
 
 <br>
 
-A new Pod `monitor` (image `nginx`, ServiceAccount `app-sa`) really needs to call the API.
+A new Pod `monitor` (image `nginx`) in `shop` really needs to call the API.
 
 Give it the token **only to this Pod**:
 
