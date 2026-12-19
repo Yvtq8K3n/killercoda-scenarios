@@ -15,13 +15,9 @@ exp=$(kubectl get pod proj -o jsonpath='{.spec.volumes[*].projected.sources[*].s
 token=$(kubectl exec proj -- cat /var/run/secrets/tokens/vault-token 2>/dev/null)
 [ -n "$token" ] || fail "/var/run/secrets/tokens/vault-token is missing or empty in the Pod"
 
-claim=$(python3 - "$token" <<'PY'
-import sys, base64, json
-p = sys.argv[1].split(".")[1]
-p += "=" * (-len(p) % 4)
-print(",".join(json.loads(base64.urlsafe_b64decode(p)).get("aud", [])))
-PY
-)
-[ "$claim" = "vault" ] || fail "the token aud claim is '$claim', expected vault"
+# decode the JWT payload with base64 (no python needed)
+payload=$(echo "$token" | cut -d. -f2 | tr '_-' '/+')
+decoded=$(echo "${payload}==" | base64 -d 2>/dev/null)
+echo "$decoded" | grep -q '"aud":\["vault"\]' || fail "the token aud claim is not vault (payload: $decoded)"
 
 echo "Validation PASSED: a projected token for the audience vault."
