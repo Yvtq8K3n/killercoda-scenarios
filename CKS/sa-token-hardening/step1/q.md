@@ -1,5 +1,7 @@
 
-> <strong>Useful Resources</strong>: [Service Accounts](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)
+> <strong>Useful Resources</strong>: [Service Accounts](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)<br>
+> <strong>Tip</strong>: By design, Kubernetes is permissive and automounts a ServiceAccount token that can call the Kubernetes API into every Pod. This poses a huge security risk, since it creates a huge blast radius exposure. A Pod that does not talk to the API should not have the token.
+> * `automountServiceAccountToken: false` - the setting that stops the mount
 
 For this question, please set this context (In exam, diff cluster name)
 
