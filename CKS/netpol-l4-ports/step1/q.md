@@ -7,7 +7,7 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Namespace `app` has the Pod `db` listening on TCP `3306`, UDP `5353` and TCP `9090`.
+Namespace `app` has the Pod `db` listening on TCP `3306`, UDP `5353` and TCP `9000`.
 Namespace `stranger` has a Pod `client`.
 
 Ensure proper hardening in namespace `app`:
@@ -27,6 +27,6 @@ And allow egress only to DNS:
 Validate it:
 
 * `stranger/client` can reach `db` on `3306`
-* Any other port (for example `9090`) or protocol is blocked
+* Any other port (for example `9000`) or protocol is blocked
 
 Note: Test with `kubectl -n stranger exec client -- wget -qO- -T 2 http://<db-ip>:3306/hostname`

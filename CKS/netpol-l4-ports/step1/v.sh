@@ -25,8 +25,8 @@ echo "$np" | jq -e "$eg_ports | any(.p == \"TCP\" and .port == 53)" >/dev/null |
 
 kubectl -n stranger exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1 \
   || fail "stranger/client cannot reach db on TCP/3306"
-if kubectl -n stranger exec client -- wget -qO- -T 3 http://$IP:9090/hostname >/dev/null 2>&1; then
-  fail "TCP/9090 is reachable, only the listed ports may be open"
+if kubectl -n stranger exec client -- wget -qO- -T 3 http://$IP:9000/hostname >/dev/null 2>&1; then
+  fail "TCP/9000 is reachable, only the listed ports may be open"
 fi
 
 echo "Validation PASSED: only the listed ports and protocols are open."
