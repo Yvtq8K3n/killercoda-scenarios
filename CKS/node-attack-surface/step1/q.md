@@ -10,13 +10,13 @@ For this question, please set this context (In exam, diff cluster name)
 
 Ensure proper hardening on `node01`:
 
-* Remove `apache2`, stopping and disabling its service first
+* A web server is installed and not needed: stop and disable its service, then remove the package
 * Blacklist the kernel modules `sctp` and `dccp` in `/etc/modprobe.d/blacklist.conf`
-* Kill whatever is listening on port `8080`
+* Something listens on port `8080`: nothing should, **not even after a reboot**
 
 Validate (optional):
 
-* `apache2` is gone and nothing listens on port `8080` (`ss -ltnp`)
+* `ss -ltnp` shows nothing on port `8080`
 * `/etc/modprobe.d/blacklist.conf` lists `sctp` and `dccp`
 
 Note: `ssh node01` to get there

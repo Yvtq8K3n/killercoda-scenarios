@@ -18,7 +18,9 @@ for mod in sctp dccp; do
 done
 
 if $N "ss -ltn | awk '{print \$4}' | grep -Eq ':8080\$'"; then
-  fail "something is still listening on port 8080"
+  fail "something is still listening on port 8080 (killing it is not enough, it comes back: find what starts it)"
 fi
+$N "systemctl is-enabled legacy-web 2>/dev/null" | grep -q '^enabled' \
+  && fail "port 8080 is closed now, but the service that opens it is still enabled and would come back after a reboot"
 
 echo "Validation PASSED: node01 has a smaller attack surface."
