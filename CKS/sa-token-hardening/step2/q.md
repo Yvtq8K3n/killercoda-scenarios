@@ -3,7 +3,9 @@
 
 <br>
 
-All Pods in `shop` are mounting the `default` ServiceAccount token.
+All Pods in `shop` are mounting the `default` ServiceAccount token:
+
+`kubectl -n shop get pods -o custom-columns=POD:.metadata.name,SERVICEACCOUNT:.spec.serviceAccountName`{{exec}}
 
 Take the appropriate action:
 
@@ -15,4 +17,4 @@ Validate it:
 
     `kubectl -n shop run check --image=nginx --dry-run=server -o yaml | grep kube-api-access`{{exec}}
 
-Note: No output from `grep` means no token volume
+Note: No output from `grep` means no token volume. The Pods that already exist keep their token until they are recreated
