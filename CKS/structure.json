@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "path": "netpol-1-default-deny"
+    },
+    {
+      "path": "netpol-2-l3-selectors"
+    },
+    {
+      "path": "netpol-3-l4-ports"
+    },
+    {
+      "path": "netpol-4-l3-l4-combined"
+    },
+    {
+      "path": "sa-token-hardening"
+    },
+    {
+      "path": "sa-token-projected"
+    },
+    {
+      "path": "capabilities-net-bind"
+    },
+    {
+      "path": "limit-range"
+    },
+    {
+      "path": "psa-baseline-warn-restricted"
+    },
+    {
+      "path": "pv-claimref"
+    },
+    {
+      "path": "readonly-rootfs"
+    },
+    {
+      "path": "resource-quota"
+    },
+    {
+      "path": "securitycontext-multi-container"
+    },
+    {
+      "path": "storage-class-wffc"
+    },
+    {
+      "path": "storage-quota-class"
+    },
+    {
+      "path": "audit-logging"
+    },
+    {
+      "path": "falco-shadow-alert"
+    }
+  ]
+}
