@@ -1,5 +1,6 @@
 
-> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)<br>
+> <strong>Tip</strong>: L4 decides which ports and protocols are open on a Pod, no matter who connects (that is L3).
 
 For this question, please set this context (In exam, diff cluster name)
 
@@ -7,30 +8,23 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-The cluster has:
-
-* Namespace `app`: the Pod `db`, listening on TCP `3306`, UDP `5353` and TCP `9000`
-* Namespace `external`: the Pod `client`
-
 Ensure proper hardening in namespace `app`:
 
-* Deny all ingress and egress by default
+* By default all ingress and egress should be denied
 
-Then focus on **L4**, allowing ingress to the `db` Pods on:
+Focusing on **L4**, allow ingress to `db` pods on:
 
 * `TCP/3306`
 * `UDP/5353`
-* The port range `8000-8100` (`endPort`) on TCP
+* The port range `8000-8100` on TCP (`endPort`)
 
 And allow egress only to DNS:
 
 * Port `53` on `UDP` and `TCP`
 
-Validate it:
+Validate (optional):
 
 * `external/client` can reach `db` on `3306`
 * Any other port (for example `9000`) or protocol is blocked
 
-Note: Only namespace `app` gets NetworkPolicies, `external` stays as it is
-
-Note: Test with `kubectl -n external exec client -- wget -qO- -T 2 http://<db-ip>:3306/hostname`
+Note: For this challenge, only apply default deny to `app` namespace
