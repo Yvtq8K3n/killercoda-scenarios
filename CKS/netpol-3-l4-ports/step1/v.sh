@@ -23,9 +23,9 @@ eg_ports='[.items[].spec.egress[]?.ports[]? | {p: (.protocol // "TCP"), port: .p
 echo "$np" | jq -e "$eg_ports | any(.p == \"UDP\" and .port == 53)" >/dev/null || fail "egress UDP/53 is not allowed"
 echo "$np" | jq -e "$eg_ports | any(.p == \"TCP\" and .port == 53)" >/dev/null || fail "egress TCP/53 is not allowed"
 
-kubectl -n stranger exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1 \
-  || fail "stranger/client cannot reach db on TCP/3306"
-if kubectl -n stranger exec client -- wget -qO- -T 3 http://$IP:9000/hostname >/dev/null 2>&1; then
+kubectl -n external exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1 \
+  || fail "external/client cannot reach db on TCP/3306"
+if kubectl -n external exec client -- wget -qO- -T 3 http://$IP:9000/hostname >/dev/null 2>&1; then
   fail "TCP/9000 is reachable, only the listed ports may be open"
 fi
 

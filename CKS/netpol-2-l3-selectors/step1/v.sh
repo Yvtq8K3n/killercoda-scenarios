@@ -23,8 +23,8 @@ echo "$np" | jq -e '[.items[].spec.ingress[]?.from[]? | select(.ipBlock.cidr == 
 
 kubectl -n prod exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1 \
   || fail "prod/client cannot reach db on 3306 (check the namespaceSelector rule, and that prod is not blocking its own egress)"
-if kubectl -n stranger exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1; then
-  fail "stranger/client can reach db, it must be blocked"
+if kubectl -n external exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1; then
+  fail "external/client can reach db, it must be blocked"
 fi
 
 echo "Validation PASSED: db accepts only the Pod, namespace and IP range you allowed."

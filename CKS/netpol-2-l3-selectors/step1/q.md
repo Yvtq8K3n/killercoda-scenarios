@@ -12,29 +12,30 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-`db` stores customer data, and today any Pod in the cluster can reach it.
-
 The cluster has:
 
 * Namespace `app`: the Pods `db` (label `role=db`), `backend` (label `role=backend`) and `other`
 * Namespace `prod` (labeled `env=prod`): the Pod `client`
-* Namespace `stranger`: the Pod `client`, which belongs to another team
+* Namespace `external`: the Pod `client`
 
 Ensure proper hardening in namespace `app`:
 
-* Deny all ingress and egress by default
+* By default all ingress and egress should be denied
 
-Then focus on **L3**, allowing ingress to the `db` Pods only for those with a reason to reach them, one rule per selector:
+Focusing on **L3**, allow ingress to `db` pods, one rule per selector:
 
-* `backend`, the application that uses the data: `podSelector` `role=backend`
-* Everything in the production environment: `namespaceSelector` `env=prod`
-* The office network `172.16.100.0/28`, except the compromised workstation `172.16.100.5`: `ipBlock`
+* A Pod: `podSelector` `role=backend`
+* A namespace: `namespaceSelector` `env=prod`
+* An IP range: `ipBlock` `172.16.100.0/28`, with an `except` for `172.16.100.5`
 
-Validate it:
+Validate:
 
 * `prod/client` can reach `db` on TCP `3306`
-* `stranger/client` cannot
 
-Note: Only namespace `app` gets NetworkPolicies, `prod` and `stranger` stay as they are
+    `kubectl -n prod exec client -- wget -qO- -T 2 http://$(kubectl -n app get pod db -o jsonpath='{.status.podIP}'):3306/hostname`{{exec}}
 
-Note: Get the IP with `kubectl -n app get pod db -o jsonpath='{.status.podIP}'` and test with `kubectl -n prod exec client -- wget -qO- -T 2 http://<db-ip>:3306/hostname`
+* `external/client` cannot
+
+    `kubectl -n external exec client -- wget -qO- -T 2 http://$(kubectl -n app get pod db -o jsonpath='{.status.podIP}'):3306/hostname`{{exec}}
+
+Note: For this challenge, only apply default deny to `app` namespace
