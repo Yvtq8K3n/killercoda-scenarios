@@ -1,11 +1,6 @@
 
 > <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)<br>
-> <strong>Tip</strong>: L3 decides who may reach a Pod by identity or address, never by port (that is L4).<br>
-> Each selector is a way of saying who is allowed in. The more precise the identity, the smaller the exposure.
-> * `podSelector` - one workload, by its labels
-> * `namespaceSelector` - everything running in a namespace, so you trust all of it
-> * `ipBlock` - a range outside the cluster. Pod IPs change, so do not use it for Pods. `except` carves out hosts you do not trust
-> * `namespaceSelector` and `podSelector` in the same `from` entry are an AND (that Pod in that namespace), in separate entries they are an OR
+> <strong>Tip</strong>: L3 decides who may reach a Pod by identity or address, never by port (that is L4).
 
 For this question, please set this context (In exam, diff cluster name)
 
