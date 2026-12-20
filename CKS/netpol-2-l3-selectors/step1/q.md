@@ -28,4 +28,6 @@ Validate it:
 * `prod/client` can reach `db` on TCP `3306`
 * `stranger/client` cannot
 
+Note: Only namespace `app` gets NetworkPolicies, `prod` and `stranger` stay as they are
+
 Note: Get the IP with `kubectl -n app get pod db -o jsonpath='{.status.podIP}'` and test with `kubectl -n prod exec client -- wget -qO- -T 2 http://<db-ip>:3306/hostname`

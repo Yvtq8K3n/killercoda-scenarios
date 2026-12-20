@@ -31,4 +31,6 @@ Validate it:
 * `stranger/client` can reach `db` on `3306`
 * Any other port (for example `9000`) or protocol is blocked
 
+Note: Only namespace `app` gets NetworkPolicies, `stranger` stays as it is
+
 Note: Test with `kubectl -n stranger exec client -- wget -qO- -T 2 http://<db-ip>:3306/hostname`
