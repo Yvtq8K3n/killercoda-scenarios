@@ -19,6 +19,15 @@
       "path": "sa-token-projected"
     },
     {
+      "path": "node-attack-surface"
+    },
+    {
+      "path": "seccomp-localhost"
+    },
+    {
+      "path": "seccomp-runtimedefault"
+    },
+    {
       "path": "capabilities-net-bind"
     },
     {
@@ -26,6 +35,9 @@
     },
     {
       "path": "readonly-rootfs"
+    },
+    {
+      "path": "admission-controllers"
     },
     {
       "path": "psa-baseline-warn-restricted"

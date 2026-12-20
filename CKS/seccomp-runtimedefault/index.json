@@ -1,0 +1,22 @@
+{
+    "title": "System Hardening",
+    "description": "Seccomp: RuntimeDefault",
+    "details": {
+        "intro": {
+            "text": "intro.md"
+        },
+        "steps": [
+            {
+                "title": "Weight: 5",
+                "text": "step1/q.md",
+                "verify": "step1/v.sh"
+            }
+        ],
+        "finish": {
+            "text": "finish.md"
+        }
+    },
+    "backend": {
+        "imageid": "kubernetes-kubeadm-2nodes"
+    }
+}
