@@ -1,5 +1,7 @@
 
-> <strong>Useful Resources</strong>: [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/)
+> <strong>Useful Resources</strong>: [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/)<br>
+> <strong>Tip</strong>: A ResourceQuota caps the namespace, but one Pod can still eat all of it. A LimitRange caps each container, Pod and PVC, and fills in defaults for the ones that declare nothing.<br>
+> Once a quota covers cpu or memory, Pods without requests and limits are rejected, so the defaults are what keeps them running.
 
 For this question, please set this context (In exam, diff cluster name)
 
@@ -7,7 +9,7 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Ensure proper hardening in namespace `team-a` with a `LimitRange`.
+Ensure proper hardening in namespace `team-a`, with a `LimitRange`:
 
 For each **container**:
 
@@ -24,8 +26,7 @@ For each **PersistentVolumeClaim**:
 
 * `min` storage `1Gi`, `max` storage `5Gi`
 
-Validate it:
+Validate (optional):
 
 * A Pod with no resources gets the defaults
-* A Pod below the `min` or above the `max` is rejected
-* A PVC outside `1Gi`-`5Gi` is rejected
+* A Pod below the `min` or above the `max`, or a PVC outside `1Gi`-`5Gi`, is rejected
