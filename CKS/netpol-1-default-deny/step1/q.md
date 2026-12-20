@@ -1,5 +1,7 @@
 
-> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)<br>
+> <strong>Tip</strong>: By default every Pod can talk to every other Pod, in any namespace. A NetworkPolicy only restricts the Pods it selects, so without a default deny a single forgotten Pod stays wide open. Start by denying everything, then open only what is needed.
+> * `podSelector: {}` - an empty selector picks every Pod in the namespace
 
 For this question, please set this context (In exam, diff cluster name)
 
