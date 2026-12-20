@@ -5,7 +5,9 @@
 
 All Pods in `shop` are mounting the `default` ServiceAccount token.
 
-Take the appropriate action to ensure further Pods do not mount it.
+Take the appropriate action:
+
+* Pods of `shop` must **not** get the token automatically, unless it's explicitly required
 
 Validate it:
 
