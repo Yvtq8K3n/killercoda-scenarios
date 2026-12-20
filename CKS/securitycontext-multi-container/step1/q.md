@@ -25,4 +25,4 @@ Validate it, in each container:
 * `id` shows the right user
 * `CapEff` in `/proc/1/status` shows the right capabilities
 
-Note: A container setting overrides the Pod setting, so `sidecar` also needs `runAsNonRoot: false`
+Note: A container inherits the `securityContext` of the Pod for everything it does not specify. A container setting overrides the Pod setting, so `sidecar` also needs `runAsNonRoot: false`
