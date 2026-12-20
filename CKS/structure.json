@@ -22,28 +22,28 @@
       "path": "capabilities-net-bind"
     },
     {
-      "path": "limit-range"
-    },
-    {
-      "path": "psa-baseline-warn-restricted"
-    },
-    {
-      "path": "pv-claimref"
+      "path": "securitycontext-multi-container"
     },
     {
       "path": "readonly-rootfs"
     },
     {
+      "path": "psa-baseline-warn-restricted"
+    },
+    {
       "path": "resource-quota"
     },
     {
-      "path": "securitycontext-multi-container"
+      "path": "limit-range"
     },
     {
       "path": "storage-class-wffc"
     },
     {
       "path": "storage-quota-class"
+    },
+    {
+      "path": "pv-claimref"
     },
     {
       "path": "audit-logging"
