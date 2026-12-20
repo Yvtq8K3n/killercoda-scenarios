@@ -10,7 +10,11 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-The namespaces `app-finance`, `app-commerce` and `data` have no NetworkPolicy, so every Pod can talk to every other Pod.
+The cluster has no NetworkPolicy, so every Pod can talk to every other Pod:
+
+* `app-finance`: the Pod `finance`
+* `app-commerce`: the Pod `commerce`
+* `data`: the Pod `redis`, listening on TCP `6379`
 
 Ensure proper hardening:
 

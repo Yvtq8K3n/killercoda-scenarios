@@ -7,7 +7,11 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Namespace `app` has the Pods `db` (label `role=db`, listening on TCP `3306` and TCP `9000`), `backend` (`role=backend`) and `other`.
+Namespace `app` has the Pods:
+
+* `db` (label `role=db`), listening on TCP `3306` and TCP `9000`
+* `backend` (label `role=backend`)
+* `other`
 
 Ensure proper hardening in namespace `app`:
 

@@ -7,8 +7,11 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Namespace `app` has the Pods `db` (label `role=db`), `backend` (`role=backend`) and `other`.
-Namespace `prod` is labeled `env=prod` and has a Pod `client`. Namespace `stranger` has a Pod `client` too.
+The cluster has:
+
+* Namespace `app`: the Pods `db` (label `role=db`), `backend` (label `role=backend`) and `other`
+* Namespace `prod` (labeled `env=prod`): the Pod `client`
+* Namespace `stranger`: the Pod `client`
 
 Ensure proper hardening in namespace `app`:
 

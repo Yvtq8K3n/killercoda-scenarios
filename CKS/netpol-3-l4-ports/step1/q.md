@@ -7,8 +7,10 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Namespace `app` has the Pod `db` listening on TCP `3306`, UDP `5353` and TCP `9000`.
-Namespace `stranger` has a Pod `client`.
+The cluster has:
+
+* Namespace `app`: the Pod `db`, listening on TCP `3306`, UDP `5353` and TCP `9000`
+* Namespace `stranger`: the Pod `client`
 
 Ensure proper hardening in namespace `app`:
 
