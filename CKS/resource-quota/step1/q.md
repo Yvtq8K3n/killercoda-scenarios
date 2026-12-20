@@ -1,7 +1,7 @@
 
 > <strong>Useful Resources</strong>: [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/)<br>
 > <strong>Tip</strong>: A workload without limits can crash a cluster by starving all its resources.<br>
-> A ResourceQuota puts a ceiling on the namespace as a whole.
+> A ResourceQuota caps the namespace as a whole, a LimitRange caps each Pod inside it.
 
 For this question, please set this context (In exam, diff cluster name)
 
