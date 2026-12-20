@@ -17,9 +17,9 @@ spec:
   - name: c3306
     image: registry.k8s.io/e2e-test-images/agnhost:2.39
     args: ["netexec", "--http-port=3306", "--udp-port=5353"]
-  - name: c8080
+  - name: c9090
     image: registry.k8s.io/e2e-test-images/agnhost:2.39
-    args: ["netexec", "--http-port=8080", "--udp-port=8081"]
+    args: ["netexec", "--http-port=9090", "--udp-port=9091"]
 EOF
 
 kubectl -n app run backend --image=busybox:1.36 --labels=role=backend --command -- sleep 3600

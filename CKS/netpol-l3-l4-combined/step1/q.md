@@ -7,7 +7,7 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Namespace `app` has the Pods `db` (label `role=db`, listening on TCP `3306` and TCP `8080`), `backend` (`role=backend`) and `other`.
+Namespace `app` has the Pods `db` (label `role=db`, listening on TCP `3306` and TCP `9090`), `backend` (`role=backend`) and `other`.
 
 Ensure proper hardening in namespace `app`:
 
@@ -21,7 +21,7 @@ Then combine **L3 + L4**:
 Validate it:
 
 * `backend` can reach `db` on `3306`
-* `backend` on another port (`8080`) is blocked
+* `backend` on another port (`9090`) is blocked
 * Another Pod (`other`) on `3306` is blocked
 
 Note: Test with `kubectl -n app exec backend -- wget -qO- -T 2 http://<db-ip>:3306/hostname`

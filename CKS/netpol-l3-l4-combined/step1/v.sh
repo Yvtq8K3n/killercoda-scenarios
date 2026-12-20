@@ -22,8 +22,8 @@ echo "$np" | jq -e '[.items[].spec.ingress[]?
 
 kubectl -n $NS exec backend -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1 \
   || fail "backend cannot reach db on 3306 (check the ingress rule and backend's egress)"
-if kubectl -n $NS exec backend -- wget -qO- -T 3 http://$IP:8080/hostname >/dev/null 2>&1; then
-  fail "backend can reach db on 8080, only 3306 may be open"
+if kubectl -n $NS exec backend -- wget -qO- -T 3 http://$IP:9090/hostname >/dev/null 2>&1; then
+  fail "backend can reach db on 9090, only 3306 may be open"
 fi
 if kubectl -n $NS exec other -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1; then
   fail "other can reach db on 3306, only role=backend may"
