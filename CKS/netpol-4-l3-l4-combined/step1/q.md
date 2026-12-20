@@ -1,5 +1,6 @@
 
-> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)<br>
+> <strong>Tip</strong>: L3 + L4 together decide who may reach a Pod and on which port.
 
 For this question, please set this context (In exam, diff cluster name)
 
@@ -7,25 +8,16 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Namespace `app` has the Pods:
-
-* `db` (label `role=db`), listening on TCP `3306` and TCP `9000`
-* `backend` (label `role=backend`)
-* `other`
-
 Ensure proper hardening in namespace `app`:
 
-* Deny all ingress and egress by default
+* By default all ingress and egress should be denied
 
-Then combine **L3 + L4**:
+Combining **L3 + L4**:
 
-* Allow ingress to the `db` Pods only from Pods labeled `role=backend` **and** only on `TCP/3306`, in a single rule
+* Allow ingress to `db` pods only from `role=backend` pods **and** only on `TCP/3306`, in a single rule
 * `backend` needs egress to `db` on `TCP/3306` too
 
-Validate it:
+Validate (optional):
 
 * `backend` can reach `db` on `3306`
-* `backend` on another port (`9000`) is blocked
-* Another Pod (`other`) on `3306` is blocked
-
-Note: Test with `kubectl -n app exec backend -- wget -qO- -T 2 http://<db-ip>:3306/hostname`
+* `backend` on another port (for example `9000`), or `other` on `3306`, is blocked
