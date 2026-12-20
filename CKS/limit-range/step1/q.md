@@ -1,7 +1,7 @@
 
 > <strong>Useful Resources</strong>: [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/)<br>
-> <strong>Tip</strong>: A ResourceQuota caps the namespace, but one Pod can still eat all of it. A LimitRange caps each container, Pod and PVC, and fills in defaults for the ones that declare nothing.<br>
-> Once a quota covers cpu or memory, Pods without requests and limits are rejected, so the defaults are what keeps them running.
+> <strong>Tip</strong>: A ResourceQuota is the budget of the whole namespace, but one Pod can still spend all of it.<br>
+> A LimitRange caps each Pod and gives defaults to the ones that declare nothing (a quota rejects those).
 
 For this question, please set this context (In exam, diff cluster name)
 
