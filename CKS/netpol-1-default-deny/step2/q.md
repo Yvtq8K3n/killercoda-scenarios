@@ -15,8 +15,7 @@ Open only what is needed:
 Validate it:
 
 * `finance` and `commerce` reach `redis`, but `finance` still cannot reach `commerce`
-* Save the response `finance` gets from `redis` to `/root/allowed.txt`
 
-    `kubectl -n app-finance exec finance -- wget -qO- -T 2 http://$(kubectl -n data get pod redis -o jsonpath='{.status.podIP}'):6379/hostname > /root/allowed.txt`{{exec}}
+    `kubectl -n app-finance exec finance -- wget -qO- -T 2 http://$(kubectl -n data get pod redis -o jsonpath='{.status.podIP}'):6379/hostname`{{exec}}
 
 Note: A connection needs two open doors, the egress of the source and the ingress of the destination. A `podSelector` alone only looks at the namespace of the policy

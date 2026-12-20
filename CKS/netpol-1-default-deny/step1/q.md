@@ -19,6 +19,5 @@ Ensure proper hardening:
 Validate it:
 
 * `finance` (in `app-finance`) can no longer reach `redis` (in `data`, TCP `6379`)
-* Save the output of that test to `/root/blocked.txt`
 
-    `kubectl -n app-finance exec finance -- wget -qO- -T 2 http://$(kubectl -n data get pod redis -o jsonpath='{.status.podIP}'):6379/hostname > /root/blocked.txt 2>&1`{{exec}}
+    `kubectl -n app-finance exec finance -- wget -qO- -T 2 http://$(kubectl -n data get pod redis -o jsonpath='{.status.podIP}'):6379/hostname`{{exec}}

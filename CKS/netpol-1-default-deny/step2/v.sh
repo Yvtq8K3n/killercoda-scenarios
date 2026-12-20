@@ -32,6 +32,4 @@ if kubectl -n app-finance exec finance -- wget -qO- -T 3 http://$CIP:80 >/dev/nu
   fail "finance can reach commerce, the applications must stay isolated from each other"
 fi
 
-grep -q "redis" /root/allowed.txt 2>/dev/null || fail "/root/allowed.txt must hold the response from redis"
-
 echo "Validation PASSED: the applications reach redis and stay isolated from each other."

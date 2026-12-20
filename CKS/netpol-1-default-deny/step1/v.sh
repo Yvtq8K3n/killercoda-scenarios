@@ -27,7 +27,4 @@ if kubectl -n app-finance exec finance -- wget -qO- -T 3 http://$IP:6379/hostnam
   fail "finance can still reach redis"
 fi
 
-[ -s /root/blocked.txt ] || fail "/root/blocked.txt is empty or missing"
-grep -q "redis" /root/blocked.txt && fail "/root/blocked.txt holds a response from redis, the test must be blocked"
-
 echo "Validation PASSED: nobody can reach redis."
