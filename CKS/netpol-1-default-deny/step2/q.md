@@ -3,16 +3,16 @@
 
 <br>
 
-Now open only what is needed:
+Now `backend` needs its sessions back, and nobody else does.
 
-* `backend` receives traffic **only** from `frontend`, on TCP port `80`
-* `frontend` needs egress to `backend` too
-* Keep the default deny in place
+Open only what is needed:
+
+* Only the Pod `backend` of namespace `app` may reach `redis`, on TCP `6379`
+* Keep the default deny
 
 Validate it:
 
-* `frontend` can reach `backend`
-* `other` cannot reach `backend`
-* Save the response `frontend` gets from `backend` to `/root/allowed.txt`
+* `backend` reaches `redis`, `frontend` and `stranger/client` do not
+* Save the response `backend` gets to `/root/allowed.txt`
 
-Note: Redirect the output of `kubectl -n app exec frontend -- wget -qO- -T 2 http://<backend-ip>` to the file
+Note: A `podSelector` alone only looks at the namespace of the policy
