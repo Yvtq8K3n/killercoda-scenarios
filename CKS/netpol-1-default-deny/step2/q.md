@@ -3,16 +3,18 @@
 
 <br>
 
-Oh, but `backend` needs to reach `redis` on TCP `6379`, and nobody else does.
+Oh, but `data` is a special namespace.
+
+All the applications use it to store data (`redis`, TCP `6379`), and the application namespaces are labeled `type=app`.
 
 Open only what is needed:
 
-* `backend` to `redis` on TCP `6379`
+* The applications must reach `redis` on TCP `6379`
 * Keep the default deny
 
 Validate it:
 
-* `backend` reaches `redis`, `frontend` and `stranger/client` do not
-* Save the response `backend` gets to `/root/allowed.txt`
+* `finance` and `commerce` reach `redis`, but `finance` still cannot reach `commerce`
+* Save the response `finance` gets from `redis` to `/root/allowed.txt`
 
 Note: A connection needs two open doors, the egress of the source and the ingress of the destination. A `podSelector` alone only looks at the namespace of the policy
