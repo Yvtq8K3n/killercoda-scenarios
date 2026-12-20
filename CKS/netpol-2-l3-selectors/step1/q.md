@@ -1,5 +1,10 @@
 
-> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+> <strong>Useful Resources</strong>: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)<br>
+> <strong>Tip</strong>: A Pod that no policy selects accepts traffic from anyone. Once a policy selects it, only what you list gets in.<br>
+> Each selector is a way of saying who is allowed in. The more precise the identity, the smaller the exposure.
+> * `podSelector` - one workload, by its labels
+> * `namespaceSelector` - everything running in a namespace, so you trust all of it
+> * `ipBlock` - a range outside the cluster. Pod IPs change, so do not use it for Pods. `except` carves out hosts you do not trust
 
 For this question, please set this context (In exam, diff cluster name)
 
@@ -7,21 +12,23 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
+`db` stores customer data, and today any Pod in the cluster can reach it.
+
 The cluster has:
 
 * Namespace `app`: the Pods `db` (label `role=db`), `backend` (label `role=backend`) and `other`
 * Namespace `prod` (labeled `env=prod`): the Pod `client`
-* Namespace `stranger`: the Pod `client`
+* Namespace `stranger`: the Pod `client`, which belongs to another team
 
 Ensure proper hardening in namespace `app`:
 
 * Deny all ingress and egress by default
 
-Then focus on **L3**, allowing ingress to the `db` Pods with one rule per selector:
+Then focus on **L3**, allowing ingress to the `db` Pods only for those with a reason to reach them, one rule per selector:
 
-* A Pod: `podSelector` `role=backend`
-* A namespace: `namespaceSelector` `env=prod`
-* An IP range: `ipBlock` `172.16.100.0/28`, with an `except` for `172.16.100.5`
+* `backend`, the application that uses the data: `podSelector` `role=backend`
+* Everything in the production environment: `namespaceSelector` `env=prod`
+* The office network `172.16.100.0/28`, except the compromised workstation `172.16.100.5`: `ipBlock`
 
 Validate it:
 

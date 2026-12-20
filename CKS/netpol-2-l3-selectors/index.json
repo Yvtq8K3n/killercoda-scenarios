@@ -1,6 +1,6 @@
 {
     "title": "Cluster Setup",
-    "description": "Network Policy L3: every selector",
+    "description": "Network Policy L3: who may reach the database",
     "details": {
         "intro": {
             "text": "intro.md",

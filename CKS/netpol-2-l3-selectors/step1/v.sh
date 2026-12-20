@@ -22,7 +22,7 @@ echo "$np" | jq -e '[.items[].spec.ingress[]?.from[]? | select(.ipBlock.cidr == 
   || fail "no ipBlock rule for 172.16.100.0/28 with an except for 172.16.100.5"
 
 kubectl -n prod exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1 \
-  || fail "prod/client cannot reach db on 3306 (the namespaceSelector rule is not working)"
+  || fail "prod/client cannot reach db on 3306 (check the namespaceSelector rule, and that prod is not blocking its own egress)"
 if kubectl -n stranger exec client -- wget -qO- -T 3 http://$IP:3306/hostname >/dev/null 2>&1; then
   fail "stranger/client can reach db, it must be blocked"
 fi
