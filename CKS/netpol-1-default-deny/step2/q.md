@@ -3,11 +3,11 @@
 
 <br>
 
-Now `backend` needs its sessions back, and nobody else does.
+Oh, but `backend` needs to reach `redis` on TCP `6379`, and nobody else does.
 
 Open only what is needed:
 
-* Only the Pod `backend` of namespace `app` may reach `redis`, on TCP `6379`
+* `backend` to `redis` on TCP `6379`
 * Keep the default deny
 
 Validate it:
@@ -15,4 +15,4 @@ Validate it:
 * `backend` reaches `redis`, `frontend` and `stranger/client` do not
 * Save the response `backend` gets to `/root/allowed.txt`
 
-Note: A `podSelector` alone only looks at the namespace of the policy
+Note: A connection needs two open doors, the egress of the source and the ingress of the destination. A `podSelector` alone only looks at the namespace of the policy
