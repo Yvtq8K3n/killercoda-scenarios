@@ -3,11 +3,9 @@
 
 <br>
 
-All the Pods in `shop` use the `default` ServiceAccount, and nobody sets `automountServiceAccountToken` on them.
+All Pods in `shop` are mounting the `default` ServiceAccount token.
 
-Ensure proper hardening at the source:
-
-* Pods of `shop` must **not** get the token automatically, unless the Pod asks for it
+Take the appropriate action to ensure further Pods do not mount it.
 
 Validate it:
 
