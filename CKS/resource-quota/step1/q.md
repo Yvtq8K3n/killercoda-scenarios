@@ -1,7 +1,7 @@
 
 > <strong>Useful Resources</strong>: [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/)<br>
-> <strong>Tip</strong>: A workload that can use every resource in a namespace can starve everything else, by accident or on purpose (a crypto-miner, a runaway loop). A ResourceQuota puts a ceiling on the namespace as a whole.<br>
-> Counting objects limits what an attacker can create there, too.
+> <strong>Tip</strong>: A workload without limits can crash a cluster by starving all its resources.<br>
+> A ResourceQuota puts a ceiling on the namespace as a whole.
 
 For this question, please set this context (In exam, diff cluster name)
 
