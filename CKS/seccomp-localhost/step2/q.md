@@ -5,8 +5,11 @@
 
 Validate (optional):
 
-The profile blocks something. Find out from inside the Pod:
+The profile blocks a syscall. See it from inside the Pod:
 
-* Read the profile and see which syscalls it blocks
-* Open a shell in `audit-nginx` and run a command that makes one of them
-* Check the error you get, and that other commands still work
+* `kubectl exec audit-nginx -- touch /tmp/test`{{exec}}
+* `kubectl exec audit-nginx -- ls /tmp`{{exec}}
+
+One of them fails. Which syscall is behind it? Compare with the profile:
+
+* `ssh node01 cat /var/lib/kubelet/seccomp/profiles/audit.json`{{exec}}

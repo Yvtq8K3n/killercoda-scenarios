@@ -5,7 +5,7 @@ cat > /root/audit.json <<'EOF'
   "defaultAction": "SCMP_ACT_ALLOW",
   "syscalls": [
     {
-      "names": ["symlink", "symlinkat"],
+      "names": ["utimensat"],
       "action": "SCMP_ACT_ERRNO"
     }
   ]
