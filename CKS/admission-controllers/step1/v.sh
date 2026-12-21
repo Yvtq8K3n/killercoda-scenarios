@@ -14,6 +14,7 @@ for i in $(seq 1 8); do
   echo "$p" | grep -q 'enable-admission-plugins=[^ ]*NodeRestriction' \
     && echo "$p" | grep -q 'disable-admission-plugins=[^ ]*DefaultStorageClass' \
     && kubectl --request-timeout=5s get nodes >/dev/null 2>&1 && break
+  echo "Waiting for the kube-apiserver to boot with the new flags ($i/8)..."
   sleep 3
 done
 
