@@ -22,10 +22,10 @@
       "path": "node-attack-surface"
     },
     {
-      "path": "seccomp-localhost"
+      "path": "seccomp-runtimedefault"
     },
     {
-      "path": "seccomp-runtimedefault"
+      "path": "seccomp-localhost"
     },
     {
       "path": "capabilities-net-bind"
