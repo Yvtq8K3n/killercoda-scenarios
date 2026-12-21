@@ -8,7 +8,7 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Ensure proper hardening with seccomp, running two Pods with image `r.j3ss.co/amicontained` and args `amicontained`:
+Ensure proper hardening with seccomp, running two Pods with image `jess/amicontained` and args `amicontained`:
 
 * `amicontained` with the `RuntimeDefault` seccomp profile
 * `amicontained-unconfined` with `Unconfined`
