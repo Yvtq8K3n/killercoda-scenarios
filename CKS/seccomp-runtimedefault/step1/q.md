@@ -18,3 +18,5 @@ Ensure proper hardening with seccomp, so that:
 Validate (optional):
 
 * The logs of `amicontained` list the blocked syscalls, compare their count with the logs of the unconfined one
+
+Note: `amicontained` does not log blocked calls, it tests each syscall once at startup and lists the ones that fail. `Container Runtime: not-found` has nothing to do with seccomp
