@@ -8,13 +8,13 @@ For this question, please set this context (In exam, diff cluster name)
 
 <br>
 
-Ensure proper hardening with seccomp, running two Pods with image `jess/amicontained` and args `amicontained`:
+The Pods are defined in `/root/amicontained.yaml` and `/root/amicontained-unconfined.yaml`.
 
-* `amicontained` with the `RuntimeDefault` seccomp profile
-* `amicontained-unconfined` with `Unconfined`
+Ensure proper hardening with seccomp, so that:
+
+* `amicontained` runs with the `RuntimeDefault` seccomp profile
+* `amicontained-unconfined` runs with the `Unconfined` profile
 
 Validate (optional):
 
 * The logs of `amicontained` list the blocked syscalls, compare their count with the logs of the unconfined one
-
-Note: These Pods run once and exit, `restartPolicy: Never` keeps them from restarting
