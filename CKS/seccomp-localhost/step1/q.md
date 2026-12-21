@@ -1,9 +1,9 @@
 
 > <strong>Useful Resources</strong>: [Restrict a Container's Syscalls with seccomp](https://kubernetes.io/docs/tutorials/security/seccomp/)<br>
 > <strong>Tip</strong>: A seccomp profile filters the syscalls a container can make. A `Localhost` profile is read from the disk of the node, so the file has to be on the node where the Pod runs.
-> * `defaultAction: SCMP_ACT_ALLOW` - a syscall that no rule lists is allowed
-> * `syscalls[].names` - the syscalls a rule applies to
-> * `action: SCMP_ACT_ERRNO` - those syscalls are blocked and the process gets an error (`SCMP_ACT_LOG` would let them through and only log them)
+> * `defaultAction: SCMP_ACT_ALLOW` - a **denylist**: allow everything, block a few
+> * `syscalls[].names` - the syscalls affected, [all that exist](https://man7.org/linux/man-pages/man2/syscalls.2.html)
+> * `action: SCMP_ACT_ERRNO` - the syscall is not run and the process gets an error, but keeps running
 
 For this question, please set this context (In exam, diff cluster name)
 
