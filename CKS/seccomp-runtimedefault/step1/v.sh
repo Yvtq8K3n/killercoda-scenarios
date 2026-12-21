@@ -10,7 +10,11 @@ kind() {
   kubectl get pod "$1" -o jsonpath='{.spec.securityContext.seccompProfile.type}{.spec.containers[0].securityContext.seccompProfile.type}'
 }
 [ "$(kind amicontained)" = "RuntimeDefault" ] || fail "amicontained must use the RuntimeDefault seccomp profile (found: '$(kind amicontained)')"
-[ "$(kind amicontained-unconfined)" = "Unconfined" ] || fail "amicontained-unconfined must use the Unconfined seccomp profile (found: '$(kind amicontained-unconfined)')"
+# Unconfined is the default, so an empty field is fine; the logs below prove it
+case "$(kind amicontained-unconfined)" in
+  ""|Unconfined) ;;
+  *) fail "amicontained-unconfined must run Unconfined (found: '$(kind amicontained-unconfined)')" ;;
+esac
 
 for i in $(seq 1 30); do
   a=$(kubectl logs amicontained 2>/dev/null)
