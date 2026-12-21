@@ -14,9 +14,3 @@ Ensure proper hardening with seccomp:
 
 * Copy the profile to `/var/lib/kubelet/seccomp/profiles/` on the node where the Pod runs
 * Apply it to `audit-nginx` as a `Localhost` profile
-
-Validate (optional):
-
-* The Pod is `Running` with the profile applied
-
-Note: The path of a `Localhost` profile is relative to `/var/lib/kubelet/seccomp`. A Pod can't be edited in place for this, recreate it

@@ -13,7 +13,7 @@ kubectl get pod audit-nginx >/dev/null 2>&1 || fail "pod audit-nginx not found"
 type=$(kubectl get pod audit-nginx -o jsonpath='{.spec.securityContext.seccompProfile.type}{.spec.containers[0].securityContext.seccompProfile.type}')
 path=$(kubectl get pod audit-nginx -o jsonpath='{.spec.securityContext.seccompProfile.localhostProfile}{.spec.containers[0].securityContext.seccompProfile.localhostProfile}')
 [ "$type" = "Localhost" ] || fail "the seccomp profile type must be Localhost (found: '$type')"
-[ "$path" = "profiles/audit.json" ] || fail "localhostProfile must be profiles/audit.json (found: '$path')"
+[ "$path" = "profiles/audit.json" ] || fail "localhostProfile must be profiles/audit.json, the path is relative to /var/lib/kubelet/seccomp (found: '$path')"
 
 for i in $(seq 1 30); do
   [ "$(kubectl get pod audit-nginx -o jsonpath='{.status.phase}')" = "Running" ] && break

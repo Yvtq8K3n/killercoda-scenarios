@@ -2,7 +2,13 @@
 
 cat > /root/audit.json <<'EOF'
 {
-  "defaultAction": "SCMP_ACT_LOG"
+  "defaultAction": "SCMP_ACT_ALLOW",
+  "syscalls": [
+    {
+      "names": ["symlink", "symlinkat"],
+      "action": "SCMP_ACT_ERRNO"
+    }
+  ]
 }
 EOF
 

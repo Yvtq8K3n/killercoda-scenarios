@@ -11,6 +11,10 @@
                 "title": "Weight: 5",
                 "text": "step1/q.md",
                 "verify": "step1/v.sh"
+            },
+            {
+                "title": "Weight: 0",
+                "text": "step2/q.md"
             }
         ],
         "finish": {
