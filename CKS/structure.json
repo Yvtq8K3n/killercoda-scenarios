@@ -62,6 +62,18 @@
     },
     {
       "path": "falco-shadow-alert"
+    },
+    {
+      "path": "falco-rule-curl-wget"
+    },
+    {
+      "path": "falco-rule-sa-token"
+    },
+    {
+      "path": "falco-json-output"
+    },
+    {
+      "path": "falco-broken-rules"
     }
   ]
 }
