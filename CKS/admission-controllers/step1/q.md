@@ -19,6 +19,6 @@ Validate (optional):
 
 * The flags are in the running process (`ps aux | grep kube-apiserver`)
 
-Note: The `kube-apiserver` restarts every time its manifest changes, give it a minute to boot (also right after the scenario starts)
+Note: Give a minute for kube-api to boot
 
 Note: The default plugins are listed by `kubectl -n kube-system exec kube-apiserver-controlplane -- kube-apiserver -h | grep -A2 enable-admission-plugins`
